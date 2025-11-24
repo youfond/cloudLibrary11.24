@@ -3,17 +3,7 @@
        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
        xsi:schemaLocation="http://www.springframework.org/schema/beans
 	http://www.springframework.org/schema/beans/spring-beans.xsd">
-    <!-- 将指定类配置给User，让Spring创建User对象的实例 -->
-    <bean id="user" class="org.csu.pojo.User">
-        <property name="id" value="2"></property>
-        <property name="name" value="李四"></property>
-        <property name="password" value="456"></property>
-    </bean>
-    <bean id="user1" class="org.csu.pojo.User1">
-        <constructor-arg name="id" value="1"></constructor-arg>
-        <constructor-arg name="name" value="张三"></constructor-arg>
-        <constructor-arg name="password" value="123"></constructor-arg>
-    </bean>
+
     <!-- UserServiceImp的业务处理层 -->
     <bean id="userServiceImp" class="org.csu.service.imp.UserServiceImp">
     <bean id="userServiceImp2" class="org.csu.service.imp.UserServiceImp2">

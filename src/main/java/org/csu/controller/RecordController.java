@@ -1,7 +1,7 @@
 package org.csu.controller;
 
-import entity.PageResult;
-import entity.Result;
+import org.csu.entity.PageResult;
+import org.csu.entity.Result;
 import org.csu.pojo.Record;
 import org.csu.pojo.User;
 import org.csu.service.RecordService;

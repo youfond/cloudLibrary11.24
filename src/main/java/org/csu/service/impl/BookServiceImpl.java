@@ -2,7 +2,7 @@ package org.csu.service.impl;
 
 import com.github.pagehelper.Page;
 import com.github.pagehelper.PageHelper;
-import entity.PageResult;
+import org.csu.entity.PageResult;
 import org.csu.dao.BookMapper;
 import org.csu.dao.RecordMapper;
 import org.csu.pojo.Book;

@@ -1,8 +1,8 @@
 package org.csu.controller;
 
 import com.github.pagehelper.Page;
-import entity.PageResult;
-import entity.Result;
+import org.csu.entity.PageResult;
+import org.csu.entity.Result;
 import org.csu.pojo.Book;
 import org.csu.pojo.User;
 import org.csu.service.BookService;
@@ -29,7 +29,7 @@ public class BookController {
     public ModelAndView selectNewBooks(Integer pageNum, Integer pageSize) {
         if (pageNum == null) pageNum = 1;
         if (pageSize == null) pageSize = 5;
-        
+
         PageResult pageResult = bookService.selectNewBooks(pageNum, pageSize);
         ModelAndView modelAndView = new ModelAndView();
         modelAndView.setViewName("books_new");
@@ -81,7 +81,7 @@ public class BookController {
     public ModelAndView search(Book book, Integer pageNum, Integer pageSize, HttpServletRequest request) {
         if (pageNum == null) pageNum = 1;
         if (pageSize == null) pageSize = 10;
-        
+
         PageResult pageResult = bookService.search(book, pageNum, pageSize);
         ModelAndView modelAndView = new ModelAndView();
         modelAndView.setViewName("books");
@@ -135,10 +135,10 @@ public class BookController {
     public ModelAndView searchBorrowed(Book book, Integer pageNum, Integer pageSize, HttpServletRequest request) {
         if (pageNum == null) pageNum = 1;
         if (pageSize == null) pageSize = 10;
-        
+
         User user = (User) request.getSession().getAttribute("USER_SESSION");
         PageResult pageResult = bookService.searchBorrowed(book, user, pageNum, pageSize);
-        
+
         ModelAndView modelAndView = new ModelAndView();
         modelAndView.setViewName("book_borrowed");
         modelAndView.addObject("pageResult", pageResult);
