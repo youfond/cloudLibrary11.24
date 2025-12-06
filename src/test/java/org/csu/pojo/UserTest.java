@@ -1,21 +1,51 @@
 package org.csu.pojo;
 
 
-import org.csu.controller.UserController;
-import org.springframework.context.ApplicationContext;
-import org.springframework.context.support.ClassPathXmlApplicationContext;
+import org.junit.Test;
+import static org.junit.Assert.*;
 
-class UserTest {
+/**
+ * User POJO Test
+ */
+public class UserTest {
 
-    public static void main(String[] args) {
-        //初始化spring容器，加载applicationContext.xml配置
-        ApplicationContext applicationContext=new ClassPathXmlApplicationContext("applicationContext.xml");
-        //通过容器获取配置中helloSpring的实例
-        User user= (User)applicationContext.getBean("user");
-        UserController userController= (UserController)applicationContext.getBean("userController");
-        String result = userController.login(user);
-        System.out.println(result);
+    @Test
+    public void testUserCreation() {
+        User user = new User();
+        user.setId(1);
+        user.setName("Test User");
+        user.setEmail("test@example.com");
+        user.setPassword("password123");
+        user.setRole("USER");
+        user.setStatus("1");
+        
+        assertEquals(Integer.valueOf(1), user.getId());
+        assertEquals("Test User", user.getName());
+        assertEquals("test@example.com", user.getEmail());
+        assertEquals("password123", user.getPassword());
+        assertEquals("USER", user.getRole());
+        assertEquals("1", user.getStatus());
     }
-
+    
+    @Test
+    public void testUserConstructor() {
+        User user = new User(1, "Test", "pass", "test@test.com", "ADMIN", "1");
+        
+        assertEquals(Integer.valueOf(1), user.getId());
+        assertEquals("Test", user.getName());
+        assertEquals("pass", user.getPassword());
+        assertEquals("test@test.com", user.getEmail());
+        assertEquals("ADMIN", user.getRole());
+        assertEquals("1", user.getStatus());
+    }
+    
+    @Test
+    public void testUserToString() {
+        User user = new User(1, "Test", "pass", "test@test.com", "USER", "1");
+        String str = user.toString();
+        
+        assertTrue(str.contains("id=1"));
+        assertTrue(str.contains("name='Test'"));
+        assertTrue(str.contains("email='test@test.com'"));
+    }
 }
-// 编辑一下试试
