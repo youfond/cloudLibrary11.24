@@ -4,11 +4,13 @@
        xsi:schemaLocation="http://www.springframework.org/schema/beans
 	http://www.springframework.org/schema/beans/spring-beans.xsd">
 
-    <!-- UserServiceImp的业务处理层 -->
-    <bean id="userServiceImp" class="org.csu.service.imp.UserServiceImp">
-    <bean id="userServiceImp2" class="org.csu.service.imp.UserServiceImp2">
-    </bean>
+    <!-- User POJO -->
+    <bean id="user" class="org.csu.pojo.User"/>
+
+    <!-- UserServiceImpl的业务处理层 -->
+    <bean id="userServiceImpl" class="org.csu.service.impl.UserServiceImpl"/>
+    
     <bean id="userController" class="org.csu.controller.UserController">
-        <property name="userService" ref="userServiceImp2" />
+        <property name="userService" ref="userServiceImpl" />
     </bean>
 </beans>
